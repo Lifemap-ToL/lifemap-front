@@ -1,24 +1,16 @@
 import type { TreeSummary } from '@/domain/tree/TreeSummary';
 import { Numeral } from '@/domain/Numeral';
+import type { TreeVersion } from '@/domain/tree/TreeVersion';
+import type { TreeStats } from '@/domain/tree/TreeStats';
 
 export interface RESTTreeSummary {
   update: string;
-  species: {
-    archaea: number;
-    eukaryotes: number;
-    bacteria: number;
-    total: number;
-  };
+  taxa: number;
 }
 
-export function toTreeSummary(restTreeSummary: RESTTreeSummary): TreeSummary {
+export function toTreeSummary(restTreeVersion: TreeVersion, restTreeStats: TreeStats): TreeSummary {
   return {
-    lastUpdate: new Date(`${restTreeSummary.update}`),
-    species: {
-      archaea: Numeral.of(restTreeSummary.species.archaea),
-      eukaryotes: Numeral.of(restTreeSummary.species.eukaryotes),
-      bacteria: Numeral.of(restTreeSummary.species.bacteria),
-      total: Numeral.of(restTreeSummary.species.total),
-    },
+    lastUpdate: new Date(`${restTreeVersion.date}`),
+    taxa: Numeral.of(restTreeStats.taxa),
   };
 }

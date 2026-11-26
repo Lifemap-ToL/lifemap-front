@@ -16,7 +16,7 @@
   "chinese": "中文",
   "lifemap-baseline": "探索整个生命树",
   "platform-description": "Lifemap 是一个互动平台，用于探索所有已知物种之间的进化关系，提供各个类群的详细信息并链接到其他资源。\n\n它既是教育工具，也是研究工具，有助于加深对地球生物多样性和生命进化历史的理解。",
-  "platform-figures": "截至 {date}，Lifemap 包含 {totalSpecies} 个物种（{eukaryotes} 真核生物，{archaea} 古细菌，{bacteria} 细菌）。最后更新于 {lastUpdateDate}",
+  "platform-figures": "截至 {date}，Lifemap 包含 {totalSpecies} 个物种。最后更新于 {lastUpdateDate}",
   "start-exploring": "开始探索",
   "license-notice": "Lifemap 由 {author} / CNRS 提供，遵循知识共享署名-非商业性使用 4.0 国际许可协议。",
   "publication-notice": "如果在出版物中使用 Lifemap，请引用：de Vienne DM (2016) Lifemap: Exploring the Entire Tree of Life. {journal} 14(12): e2001624. doi: 10.1371/journal.pbio.2001624。",

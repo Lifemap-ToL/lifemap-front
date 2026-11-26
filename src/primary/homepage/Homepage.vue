@@ -25,16 +25,7 @@
                   <span class="text -bold">{{ today }}</span>
                 </template>
                 <template v-slot:totalSpecies>
-                  <span class="text -bold">{{ treeSummary.species.total.toHuman() }}</span>
-                </template>
-                <template v-slot:eukaryotes>
-                  <span class="text -bold">{{ treeSummary.species.eukaryotes.toHuman() }}</span>
-                </template>
-                <template v-slot:archaea>
-                  <span class="text -bold">{{ treeSummary.species.archaea.toHuman() }}</span>
-                </template>
-                <template v-slot:bacteria>
-                  <span class="text -bold">{{ treeSummary.species.bacteria.toHuman() }}</span>
+                  <span class="text -bold">{{ treeSummary.taxa.toHuman() }}</span>
                 </template>
                 <template v-slot:lastUpdateDate>
                   <span class="text -bold">{{ lastUpdateDate }}</span>

@@ -15,7 +15,7 @@
   "english": "Αγγλικά",
   "lifemap-baseline": "Εξερευνήστε ολόκληρο το δέντρο της ζωής",
   "platform-description": "Το Lifemap είναι μια πλατφόρμα για τη διαδραστική εξερεύνηση των εξελικτικών σχέσεων ανάμεσα σε όλα τα γνωστά είδη. Παρέχει αναλυτικές πληροφορίες για τους κλάδους και έχει συνδέσμους προς άλλους πόρους.\n\nΑποτελεί εκπαιδευτικό και ερευνητικό εργαλείο που συμβάλλει στην καλύτερη κατανόηση της βιοποικιλότητας και της εξελικτικής ιστορίας της ζωής στη Γη.",
-  "platform-figures": "Στις {date}, το Lifemap περιλαμβάνει {totalSpecies} είδη ({eukaryotes} ευκαρυωτικά, {archaea} αρχαία και {bacteria} βακτήρια). Τελευταία ενημέρωση: {lastUpdateDate}",
+  "platform-figures": "Στις {date}, το Lifemap περιλαμβάνει {totalSpecies}. Τελευταία ενημέρωση: {lastUpdateDate}",
   "start-exploring": "Έναρξη εξερεύνησης",
   "license-notice": "Το Lifemap του {author} / CNRS διατίθεται με άδεια Creative Commons Αναφορά Δημιουργού-Μη Εμπορική Χρήση 4.0 Διεθνής.",
   "publication-notice": "Αν χρησιμοποιήσετε το Lifemap στις δημοσιεύσεις σας, παρακαλούμε να κάνετε αναφορά στο άρθρο: de Vienne DM (2016) Lifemap: Exploring the Entire Tree of Life. {journal} 14(12): e2001624. doi: 10.1371/journal.pbio.2001624.",

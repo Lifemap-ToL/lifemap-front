@@ -15,7 +15,7 @@
   "english": "Englisch",
   "lifemap-baseline": "Den gesamten Stammbaum des Lebens erkunden",
   "platform-description": "Lifemap ist eine Plattform, auf der sich die evolutionären Beziehungen aller bekannten Arten interaktiv erkunden lassen. Sie bietet detaillierte Informationen zu den einzelnen Kladen und Links zu weiterführenden Ressourcen.\n\nAls Lehr- und Forschungsinstrument trägt Lifemap dazu bei, die Biodiversität und die Evolutionsgeschichte des Lebens auf der Erde besser zu verstehen.",
-  "platform-figures": "Zum {date} umfasst Lifemap {totalSpecies} Arten ({eukaryotes} Eukaryoten, {archaea} Archaeen und {bacteria} Bakterien). Letzte Aktualisierung: {lastUpdateDate}",
+  "platform-figures": "Zum {date} umfasst Lifemap {totalSpecies} Arten. Letzte Aktualisierung: {lastUpdateDate}",
   "start-exploring": "Erkundung starten",
   "license-notice": "Lifemap von {author} / CNRS ist unter der Creative-Commons-Lizenz Namensnennung-Nicht kommerziell 4.0 International lizenziert.",
   "publication-notice": "Wenn Sie Lifemap in Ihren Publikationen verwenden, zitieren Sie bitte: de Vienne DM (2016) Lifemap: Exploring the Entire Tree of Life. {journal} 14(12): e2001624. doi: 10.1371/journal.pbio.2001624.",
