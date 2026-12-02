@@ -24,16 +24,16 @@ export default class HelpModalComponent extends Vue {
   state = ComponentState.PENDING;
 
   created() {
-    this.treeRepository().findTreeSummary().then(this.handleDomain).catch(this.handleError);
+    this.treeRepository().findTreeSummary().then(this.handleTreeSummary).catch(this.handleTreeSummaryError);
   }
 
-  private handleDomain(treeSummary: TreeSummary) {
+  private handleTreeSummary(treeSummary: TreeSummary) {
     this.treeSummary = treeSummary;
     this.lastUpdateDate = format(treeSummary.lastUpdate);
     this.state = ComponentState.SUCCESS;
   }
 
-  private handleError(error: Error) {
+  private handleTreeSummaryError(error: Error) {
     this.logger().error('Fail to find tree summary data', error);
     this.state = ComponentState.ERROR;
   }

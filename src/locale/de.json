@@ -81,7 +81,7 @@
   "wikipedia-language-message": "Die bevorzugte Sprache für Wikipedia-Inhalte lässt sich in den Einstellungen festlegen.",
   "help": "Hilfe",
   "help-lifemap": "{lifemap} ist ein interaktives Werkzeug zur Erkundung des Stammbaums des Lebens. Das Prinzip ähnelt dem von geografischen Karten: Sie erkunden die Karte durch Zoomen und Verschieben.",
-  "help-tree": "Der aktuelle Stammbaum umfasst {species} Arten: {archaea} Archaeen, {bacteria} Bakterien und {eukaryotes} Eukaryoten. Er basiert auf der vom NCBI veröffentlichten Taxonomie und wird wöchentlich aktualisiert.",
+  "help-tree": "Der aktuelle Stammbaum umfasst {species}. Er basiert auf der vom NCBI veröffentlichten Taxonomie und wird wöchentlich aktualisiert.",
   "help-nodes": "Alle Knoten im Stammbaum sind anklickbar. Ein Klick auf einen Knoten zeigt verschiedene Informationen zum Taxon an, darunter Wikipedia-Artikel, Bilder, den IUCN-Schutzstatus, das Alter und die Anzahl sequenzierter Genome. Außerdem finden Sie Links zum Taxon in weiteren Datenbanken (NCBI, IUCN, INPN, Open Tree of Life, iNaturalist usw.).",
   "help-itineraries": "Entwicklungswege zwischen Taxa lassen sich über das Symbol {itineraryIcon} berechnen. Geben Sie die beiden Taxa in die Suchfelder ein: Der Weg zwischen ihnen wird angezeigt und ihr jüngster gemeinsamer Vorfahr (MRCA) ermittelt. Außerdem erhalten Sie eine anklickbare Liste aller Knoten auf dem Weg von der einen Gruppe zur anderen.",
   "help-credits": "Lifemap wurde ursprünglich von Damien M. de Vienne (CNRS, LBBE) entwickelt, unterstützt durch die IT-Abteilung des Labors (Julien Barnier, Simon Penel, Stéphane Delmotte und Bruno Spataro). Die Benutzeroberfläche der aktuellen Version wurde von Joaquim Martin gestaltet.",

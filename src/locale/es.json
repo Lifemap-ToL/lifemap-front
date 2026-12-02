@@ -81,7 +81,7 @@
   "wikipedia-language-message": "El idioma preferido para el contenido de Wikipedia se puede configurar en parámetros",
   "help": "Ayuda",
   "help-lifemap": "{lifemap} es una herramienta interactiva para explorar el árbol de la vida. El concepto de {lifemap} es similar al de los mapas de herramientas como Google Maps© u OpenStreetMap: puedes explorar el acercándote y desplazándote sobre el contenido.",
-  "help-tree": "El árbol actual contiene {species} especies: {archaea} arqueas, {bacteria} bacterias y {eukaryotes} eucariotas. Se basa en la taxonomía publicada en NCBI y se actualiza regularmente.",
+  "help-tree": "El árbol actual contiene {species} especie. Se basa en la taxonomía publicada en NCBI y se actualiza regularmente.",
   "help-nodes": "Se puede hacer clic en todos los nodos del árbol. Al hacerlo, se muestra información sobre el taxón, como su descripción e imagen, obtenida de su artículo de Wikipedia, si existe. Si quieres que Lifemap muestre una descripción o una imagen, puedes crear o actualizar el artículo de Wikipedia correspondiente.",
   "help-itineraries": "Puedes calcular rutas evolutivas entre taxones haciendo clic en el icono {itineraryIcon}. Al completar los dos campos de búsqueda, se traza la ruta entre los taxones y se muestra el ancestro común más reciente (MRCA) de los dos grupos o especies. También se muestra una lista de todos los nodos en la ruta que une ambos grupos. Puedes hacer clic en los elementos de esta lista.",
   "help-credits": "Lifemap fue creado por Damien M. de Vienne (página web), investigador del CNRS en el Laboratorio de Biometría y Biología Evolutiva (LBBE) de Lyon (Francia), con el apoyo del departamento de informática (en particular, de Stéphane Delmotte y Bruno Spataro).",

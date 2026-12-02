@@ -22,16 +22,7 @@
           <template v-if="state === 'SUCCESS'">
             <i18n-t keypath="help-tree" tag="p" class="paragraph">
               <template v-slot:species>
-                <span class="text -bold">{{ treeSummary.species.total.toHuman() }}</span>
-              </template>
-              <template v-slot:archaea>
-                <span class="text -bold">{{ treeSummary.species.archaea.toHuman() }}</span>
-              </template>
-              <template v-slot:bacteria>
-                <span class="text -bold">{{ treeSummary.species.bacteria.toHuman() }}</span>
-              </template>
-              <template v-slot:eukaryotes>
-                <span class="text -bold">{{ treeSummary.species.eukaryotes.toHuman() }}</span>
+                <span class="text -bold">{{ treeSummary.taxa.toHuman() }}</span>
               </template>
             </i18n-t>
           </template>
