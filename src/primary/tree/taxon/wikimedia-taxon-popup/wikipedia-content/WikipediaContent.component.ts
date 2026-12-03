@@ -51,7 +51,7 @@ export default class WikipediaContentComponent extends Vue {
     this.state = ComponentState.PENDING;
 
     this.taxonRepository()
-      .findTaxonWikipediaPages(this.taxon.ncbiId)
+      .findTaxonWikipediaPages(this.taxon.id)
       .then(taxonWikipediaPages => {
         this.taxonWikipediaAvailablePages = taxonWikipediaPages;
         this.setCurrentTaxonWikipediaPage(locale);

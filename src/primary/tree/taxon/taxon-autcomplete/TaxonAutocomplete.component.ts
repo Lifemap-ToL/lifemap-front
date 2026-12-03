@@ -164,7 +164,7 @@ export default class TaxonAutocompleteComponent extends Vue {
     this.closeAutocomplete();
     this.search = this.clear ? '' : taxonSuggestionProjection.fullName;
     this.taxonSuggestionProjections = [];
-    this.$emit('select', taxonSuggestionProjection.ncbiId);
+    this.$emit('select', taxonSuggestionProjection.id);
 
     if (this.keepFocus) {
       this.input.focus();

@@ -2,7 +2,7 @@ import { type TaxonSuggestion } from '@/domain/taxon/TaxonSuggestion';
 import type { Taxon } from '@/domain/taxon/Taxon';
 
 export interface TaxonSuggestionProjection {
-  ncbiId: number;
+  id: number;
   scientificNameSlices: string[];
   commonNameSlices: string[];
   fullName: string;
@@ -21,12 +21,10 @@ function slice(toSlice: string, separator: string): string[] {
 export function toTaxonSuggestionProjection(search: string) {
   return function (taxonSuggestion: TaxonSuggestion): TaxonSuggestionProjection {
     const matchedSynonym =
-      search.trim() === ''
-        ? undefined
-        : taxonSuggestion.synonyms.find(synonym => synonym.toLowerCase().includes(search.toLowerCase()));
+      search.trim() === '' ? undefined : taxonSuggestion.synonyms.find(synonym => synonym.toLowerCase().includes(search.toLowerCase()));
 
     return {
-      ncbiId: taxonSuggestion.ncbiId,
+      id: taxonSuggestion.id,
       scientificNameSlices: slice(taxonSuggestion.scientificName, search),
       commonNameSlices: slice(taxonSuggestion.commonName, search),
       fullName: `${taxonSuggestion.scientificName} ${taxonSuggestion.commonName}`.trim(),
@@ -39,7 +37,7 @@ export function toTaxonSuggestionProjection(search: string) {
 
 export function taxonToTaxonSuggestionProjection(taxon: Taxon): TaxonSuggestionProjection {
   return {
-    ncbiId: taxon.ncbiId,
+    id: taxon.id,
     scientificNameSlices: [],
     commonNameSlices: [],
     fullName: taxon.name,

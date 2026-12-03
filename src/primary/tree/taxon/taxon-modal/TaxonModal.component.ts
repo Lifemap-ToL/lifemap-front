@@ -21,8 +21,8 @@ import { type AppLocale, resolveTreeLocale } from '@/primary/common/i18n/locale'
 
 @Component({ components: { MessageVue, TaxonAdditionalDataVue, WikipediaContentVue, ModalVue }, emits: ['close'] })
 export default class TaxonModalComponent extends Vue {
-  @Prop({ type: Number, required: true })
-  readonly taxonNCBIId!: number;
+  @Prop({ type: String, required: true })
+  readonly taxonid!: string;
 
   @Prop({ type: Function, required: false })
   onClose!: () => void;
@@ -55,10 +55,10 @@ export default class TaxonModalComponent extends Vue {
 
   created() {
     this.taxonRepository()
-      .findByNCBIId(this.taxonNCBIId, this.treeLocale)
+      .findById(this.taxonid, this.treeLocale)
       .then(this.handleTaxon)
       .catch(this.handleTaxonError)
-      .then(() => this.taxonRepository().findTaxonWikidataRecord(this.taxonNCBIId))
+      .then(() => this.taxonRepository().findTaxonWikidataRecord(this.taxonid))
       .then(this.handleTaxonWikidataRecord)
       .catch(this.handleTaxonWikidataRecordError);
   }
@@ -69,7 +69,7 @@ export default class TaxonModalComponent extends Vue {
   }
 
   private handleTaxonError(error: Error) {
-    this.logger().error(`Fail to find taxon ${this.taxonNCBIId}`, error);
+    this.logger().error(`Fail to find taxon ${this.taxonid}`, error);
     this.taxonFetchingState = FetchingState.FAILED;
   }
 
@@ -80,7 +80,7 @@ export default class TaxonModalComponent extends Vue {
   }
 
   private handleTaxonWikidataRecordError(error: Error) {
-    this.logger().error(`Fail to retrieve wikidata record for taxon ${this.taxon.ncbiId}`, error);
+    this.logger().error(`Fail to retrieve wikidata record for taxon ${this.taxon.id}`, error);
     this.taxonWikidataRecordFetchingState = FetchingState.FAILED;
   }
 
@@ -105,7 +105,7 @@ export default class TaxonModalComponent extends Vue {
 
     this.$router.push({
       name: this.$router.currentRoute.value.name!,
-      query: { ...this.$router.currentRoute.value.query, ancestor: `${this.taxon.ncbiId},0` },
+      query: { ...this.$router.currentRoute.value.query, ancestor: `${this.taxon.id},0` },
     });
   }
 }

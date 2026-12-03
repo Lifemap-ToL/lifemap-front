@@ -49,7 +49,7 @@ export default class SubtreeSidebarComponent extends Vue {
 
   changeInputMethod(inputMethod: 'NAME' | 'ID') {
     this.inputMethod = inputMethod;
-    this.leafTaxonIds = inputMethod === 'NAME' ? '' : this.leafs.map(leaf => leaf.ncbiId).join(' ');
+    this.leafTaxonIds = inputMethod === 'NAME' ? '' : this.leafs.map(leaf => leaf.id).join(' ');
   }
 
   inputTaxonIds(event: { target: HTMLInputElement }) {
@@ -63,7 +63,6 @@ export default class SubtreeSidebarComponent extends Vue {
 
   getSubtree() {
     const queryString = this.leafTaxonIds.trim().replace(/ +/g, ',');
-    console.log(queryString);
     this.$router.push({
       name: this.$router.currentRoute.value.name!,
       query: { ...this.$router.currentRoute.value.query, subtree: queryString },

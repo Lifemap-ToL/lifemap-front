@@ -1,0 +1,17 @@
+export const TAXON_RANK_REQUIRING_NAME_IN_ITALIC = [
+  'species',
+  'subspecies',
+  'genus',
+  'espèce',
+  'sous-espèce',
+  'genre',
+  'especie',
+  'subespecie',
+  'género',
+  'Art',
+  'Unterart',
+  'Gattung',
+  'είδος',
+  'υποείδος',
+  'γένος',
+];

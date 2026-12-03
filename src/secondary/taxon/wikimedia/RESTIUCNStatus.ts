@@ -5,7 +5,6 @@ export type RESTIUCNStatus = string;
 
 export function toIUCNStatus(restIUCNStatus: RESTIUCNStatus): IUCNStatus {
   const wikidataId = restIUCNStatus.split('/').reverse()[0];
-  console.log(wikidataId);
   switch (wikidataId) {
     case 'Q237350':
       return IUCNStatus.EX;

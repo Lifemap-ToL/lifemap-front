@@ -115,8 +115,8 @@ export default class TaxonTaginputComponent extends Vue {
   }
 
   private notify() {
-    const ncbiIds = this.selectedTaxa.map(taxon => taxon.ncbiId);
-    const queryString = ncbiIds.length === 0 ? undefined : ncbiIds.join(',');
+    const ids = this.selectedTaxa.map(taxon => taxon.id);
+    const queryString = ids.length === 0 ? undefined : ids.join(',');
     this.$router.push({
       name: this.$router.currentRoute.value.name!,
       query: { ...this.$router.currentRoute.value.query, subtree: queryString },

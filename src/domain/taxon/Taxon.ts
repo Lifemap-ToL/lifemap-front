@@ -5,13 +5,12 @@ export type Taxon = TaxonCore & Partial<TaxonAdditionalData>;
 
 interface TaxonCore {
   id: string;
-  ncbiId: number;
   name: string;
   nameInItalic: boolean;
   commonName?: string;
   rank: string;
   synonyms?: string[];
   zoomLevel: number;
-  descendants: Numeral;
+  descendants?: Numeral;
   coordinates: [number, number];
 }

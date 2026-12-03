@@ -1,5 +1,5 @@
 <template>
-  <LifemapTaxonPopupVue :taxonNCBIId="taxon.ncbiId">
+  <LifemapTaxonPopupVue :taxonid="taxon.id">
     <template #head>
       <template v-if="state === 'PENDING'">
         <div class="twinkle-area -h20"></div>

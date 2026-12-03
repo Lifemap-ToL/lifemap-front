@@ -20,7 +20,7 @@
       <template v-if="state === 'SUCCESS'">
         <div
           v-for="(taxonSuggestion, index) in taxonSuggestionProjections"
-          :key="taxonSuggestion.ncbiId"
+          :key="taxonSuggestion.id"
           class="autocomplete--suggestion-item"
           :class="{ '-active': index === activeSuggestionIndex }"
           ref="suggestionElements"
@@ -30,7 +30,7 @@
             <div>
               <span
                 v-for="(slice, index) in taxonSuggestion.scientificNameSlices"
-                :key="`${taxonSuggestion.ncbiId}-sci-${index}`"
+                :key="`${taxonSuggestion.id}-sci-${index}`"
                 class="text"
                 :class="{ '-color-shade-100': matchSearch(slice), '-bold': matchSearch(slice), '-italic': taxonSuggestion.nameInItalic }"
               >
@@ -41,7 +41,7 @@
               <template v-if="taxonSuggestion.commonNameSlices.length > 0">
                 <span
                   v-for="(slice, index) in taxonSuggestion.commonNameSlices"
-                  :key="`${taxonSuggestion.ncbiId}-com-${index}`"
+                  :key="`${taxonSuggestion.id}-com-${index}`"
                   class="text -font-sm"
                   :class="{ '-color-shade-100': matchSearch(slice), '-bold': matchSearch(slice) }"
                 >
@@ -53,7 +53,7 @@
               <span>{{ $t('taxon-synonym-label') }}&nbsp;</span>
               <span
                 v-for="(slice, index) in taxonSuggestion.synonymSlices"
-                :key="`${taxonSuggestion.ncbiId}-syn-${index}`"
+                :key="`${taxonSuggestion.id}-syn-${index}`"
                 class="text"
                 :class="{
                   '-color-shade-100': matchSearch(slice),
@@ -67,7 +67,7 @@
             <div class="text -uppercase -font-xs -color-shade-75">
               <span
                 v-for="(slice, index) in taxonSuggestion.rankSlices"
-                :key="`${taxonSuggestion.ncbiId}-rank-${index}`"
+                :key="`${taxonSuggestion.id}-rank-${index}`"
                 class="text"
                 :class="{ '-color-shade-100': matchSearch(slice), '-bold': matchSearch(slice) }"
               >

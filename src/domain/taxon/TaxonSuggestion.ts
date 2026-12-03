@@ -1,5 +1,5 @@
 export interface TaxonSuggestion {
-  ncbiId: number;
+  id: string;
   scientificName: string;
   commonName: string;
   nameInItalic: boolean;

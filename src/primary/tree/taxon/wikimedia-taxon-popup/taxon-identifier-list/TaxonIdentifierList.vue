@@ -11,11 +11,11 @@
         <td class="table--body--cell"><span class="text -text-wrap-nowrap">NCBI</span></td>
         <td class="table--body--cell">
           <a
-            :href="`https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=${taxon.ncbiId}`"
+            :href="`https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=${taxon.id}`"
             target="_blank"
             rel="noopener noreferrer"
             class="link -font-sm"
-            >{{ taxon.ncbiId }}</a
+            >{{ taxon.id }}</a
           >
         </td>
       </tr>

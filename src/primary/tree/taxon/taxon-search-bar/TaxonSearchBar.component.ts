@@ -14,9 +14,9 @@ export default class TaxonSearchBarComponent extends Vue {
     return resolveTreeLocale(this.$i18n.locale as AppLocale);
   }
 
-  findTaxon(taxonNCBIId: number): void {
+  findTaxon(taxonid: string): void {
     this.taxonRepository()
-      .findByNCBIId(taxonNCBIId, this.treeLocale)
+      .findById(taxonid, this.treeLocale)
       .then((taxon: Taxon) => {
         this.$emit('select', taxon);
       })

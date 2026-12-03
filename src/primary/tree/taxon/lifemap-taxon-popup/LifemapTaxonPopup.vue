@@ -31,10 +31,10 @@
               <div class="text -color-shade-85 -uppercase">{{ taxon.rank }}</div>
               <div v-if="taxon.synonyms && taxon.synonyms.length > 0" class="text -font-sm">
                 <span>
-                  {{ taxon.synonyms.length === 1 ? $t('taxon-synonym-label') : $t('taxon-synonyms-label') }}
-                </span>&nbsp;<span
+                  {{ taxon.synonyms.length === 1 ? $t('taxon-synonym-label') : $t('taxon-synonyms-label') }} </span
+                >&nbsp;<span
                   v-for="(synonym, index) in taxon.synonyms"
-                  :key="`${taxon.ncbiId}-synonym-${index}`"
+                  :key="`${taxon.id}-synonym-${index}`"
                   class="text -bold"
                   :class="{ '-italic': taxon.nameInItalic }"
                 >
@@ -57,7 +57,7 @@
                     <span class="text -font-sm"> {{ $t('descendants') }}: </span>
                     <span class="text -font-sm -bold">{{ taxon.descendants.toHuman() }}</span>
                   </div>
-                  <TaxonAdditionalDataVue :key="taxonNCBIId" :taxonNCBIId="taxonNCBIId"></TaxonAdditionalDataVue>
+                  <TaxonAdditionalDataVue :key="taxonid" :taxonid="taxonid"></TaxonAdditionalDataVue>
                 </template>
               </div>
               <div class="separator"></div>

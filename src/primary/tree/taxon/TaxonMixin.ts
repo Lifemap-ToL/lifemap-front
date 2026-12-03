@@ -61,9 +61,9 @@ export class TaxonMixin extends Vue {
     return resolveTreeLocale(this.$i18n.locale as AppLocale);
   }
 
-  get defaultTaxonIdToSelect(): number | undefined {
+  get defaultTaxonIdToSelect(): string | undefined {
     const { subtree, tid } = this.$router.currentRoute.value.query as Record<string, string>;
-    return tid && !subtree && /^\d+$/.test(tid) ? parseInt(tid) : undefined;
+    return tid && !subtree ? tid : undefined;
   }
 
   created() {
@@ -100,16 +100,16 @@ export class TaxonMixin extends Vue {
 
   private selectDefaultTaxonIdIfDefined() {
     if (this.defaultTaxonIdToSelect) {
-      this.findTaxonByNCBIId(this.defaultTaxonIdToSelect).then(this.searchTaxonIfDefined).catch(this.logNoTaxonFoundError);
+      this.findTaxonByid(this.defaultTaxonIdToSelect).then(this.searchTaxonIfDefined).catch(this.logNoTaxonFoundError);
     }
   }
 
   private logNoTaxonFoundError(error: Error) {
-    this.logger().error(`No taxon found for NCBI ID ${this.defaultTaxonIdToSelect}`, error);
+    this.logger().error(`No taxon found for id ${this.defaultTaxonIdToSelect}`, error);
   }
 
-  private findTaxonByNCBIId(id: number) {
-    return this.taxonRepository().findByNCBIId(id, this.treeLocale);
+  private findTaxonByid(id: string) {
+    return this.taxonRepository().findById(id, this.treeLocale);
   }
 
   private onSelectableTaxon(event: any) {
@@ -122,7 +122,7 @@ export class TaxonMixin extends Vue {
   }
 
   private onSelectTaxon(event: any) {
-    this.addTaxonToRoute(event.feature.get('ncbiId'));
+    this.addTaxonToRoute(event.feature.get('id'));
 
     if (this.mobile()) {
       this.openTaxonModal(event.feature);
@@ -144,7 +144,7 @@ export class TaxonMixin extends Vue {
 
   private async reloadSelectedTaxonCommonName() {
     if (this.selectedTaxon) {
-      this.findTaxonByNCBIId(this.selectedTaxon.get('ncbiId'))
+      this.findTaxonByid(this.selectedTaxon.get('id'))
         .then(taxon => {
           this.selectedTaxon?.set('commonName', taxon.commonName);
         })
@@ -234,7 +234,7 @@ export class TaxonMixin extends Vue {
     if (this.selectedTaxon) {
       if (this.additional === 'genomes') {
         this.taxonRepository()
-          .findSequencedGenomes(this.selectedTaxon!.get('ncbiId'))
+          .findSequencedGenomes(this.selectedTaxon!.get('id'))
           .then(sequencedGenomes => {
             this.selectedTaxon!.set('sequencedGenomes', sequencedGenomes.get());
             this.selectedTaxon!.set('sequencedGenomesFormatted', sequencedGenomes.toHuman());
@@ -251,7 +251,7 @@ export class TaxonMixin extends Vue {
     this.modalBus().open({
       component: markRaw(TaxonModalVue),
       props: {
-        taxonNCBIId: taxonFeature.getProperties().ncbiId,
+        taxonid: taxonFeature.getProperties().id,
         onClose: () => this.unselectTaxon(),
       },
     });

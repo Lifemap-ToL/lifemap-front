@@ -47,7 +47,7 @@
                 <span class="text -font-sm"> {{ $t('descendants') }}: </span>
                 <span class="text -font-sm -bold">{{ taxon.descendants.toHuman() }}</span>
               </div>
-              <TaxonAdditionalDataVue :taxonNCBIId="taxon.ncbiId"></TaxonAdditionalDataVue>
+              <TaxonAdditionalDataVue :taxonid="taxon.id"></TaxonAdditionalDataVue>
             </template>
           </div>
           <div class="separator"></div>

@@ -8,7 +8,7 @@ import { PopoverVue } from '@/primary/common/popover';
 @Component({ components: { PopoverVue } })
 export default class TaxonAdditionalDataComponent extends Vue {
   @Prop({ type: Number, required: true })
-  readonly taxonNCBIId!: number;
+  readonly taxonid!: number;
 
   @Inject()
   private taxonRepository!: () => TaxonRepository;
@@ -20,7 +20,7 @@ export default class TaxonAdditionalDataComponent extends Vue {
   state = ComponentState.PENDING;
 
   created() {
-    this.taxonRepository().findTaxonAdditionalData(this.taxonNCBIId).then(this.handleDomain).catch(this.handleError);
+    this.taxonRepository().findTaxonAdditionalData(this.taxonid).then(this.handleDomain).catch(this.handleError);
   }
 
   private handleDomain(taxonAdditionalData: TaxonAdditionalData) {
@@ -29,7 +29,7 @@ export default class TaxonAdditionalDataComponent extends Vue {
   }
 
   private handleError(error: Error) {
-    this.logger().error(`Fail to find additional data for taxon ${this.taxonNCBIId}`, error);
+    this.logger().error(`Fail to find additional data for taxon ${this.taxonid}`, error);
     this.state = ComponentState.ERROR;
   }
 }

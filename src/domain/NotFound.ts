@@ -7,8 +7,8 @@ export class NotFound extends LifemapError {
 }
 
 export class NotFoundIds extends LifemapError {
-  notFoundIds: number[];
-  constructor(message: string, notFoundIds: number[]) {
+  notFoundIds: string[];
+  constructor(message: string, notFoundIds: string[]) {
     super(message);
     this.notFoundIds = notFoundIds;
   }

@@ -7,7 +7,6 @@ export type TaxonFeature = Feature<Point>;
 
 export interface TaxonFeatureProperties {
   id: string;
-  ncbiId: number;
   name: string;
   nameInItalic: boolean;
   commonName?: string;
@@ -42,16 +41,15 @@ export function toTaxonFeatureProperties(taxon: Taxon, zoom: number): TaxonFeatu
 
   return {
     id: taxon.id,
-    ncbiId: taxon.ncbiId,
     name: taxon.name,
     nameInItalic: taxon.nameInItalic,
     commonName: taxon.commonName,
     rank: taxon.rank,
     zoomLevel: taxon.zoomLevel,
-    descendants: taxon.descendants.toHuman(),
+    descendants: taxon.descendants ? taxon.descendants.toHuman() : '',
     sequencedGenomes: taxon.sequencedGenomes?.get(),
     sequencedGenomesFormatted: taxon.sequencedGenomes?.toHuman(),
-    ncbiLink: `https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=${taxon.ncbiId}&mode=info`,
+    ncbiLink: `https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=${taxon.id}&mode=info`,
     labelNameCSSFont,
     labelCommonNameCSSFont,
   };

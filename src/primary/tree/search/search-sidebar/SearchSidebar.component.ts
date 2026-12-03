@@ -40,14 +40,14 @@ export default class SearchSidebarComponent extends Vue {
     }
   }
 
-  private handleError(taxonNCBIId: number, error: Error): void {
-    this.logger().error(`No taxon found for NCBI ID ${taxonNCBIId}`, error);
+  private handleError(taxonid: number, error: Error): void {
+    this.logger().error(`No taxon found for id ${taxonid}`, error);
   }
 
-  findTaxon(taxonNCBIId: number): void {
+  findTaxon(taxonid: number): void {
     this.taxonRepository()
-      .findByNCBIId(taxonNCBIId, this.treeLocale)
+      .findById(taxonid, this.treeLocale)
       .then(this.handleTaxon)
-      .catch(error => this.handleError(taxonNCBIId, error));
+      .catch(error => this.handleError(taxonid, error));
   }
 }

@@ -19,11 +19,9 @@ import type { RESTWikipediaPageSummary } from '@/secondary/taxon/wikimedia/RESTW
 import { toPageSummary } from '@/secondary/taxon/wikimedia/RESTWikipediaPageSummary';
 import { queryTaxonWikidataRecord, queryTaxonWikipediaPages } from '@/secondary/taxon/wikidata-query/WikidataQuery';
 import type { TreeLocale } from '@/domain/tree/TreeLocale';
-import { capitalize } from '@/domain/util/Text';
 
 const ROOT: Taxon = {
   id: 'root',
-  ncbiId: 0,
   name: 'Root',
   nameInItalic: false,
   rank: '',
@@ -32,12 +30,13 @@ const ROOT: Taxon = {
   coordinates: [0, -4.226497] as [number, number],
 };
 
-type RESTSuggester<T> = {
-  suggest: Record<string, Record<string, { suggestions: T[] }>>;
-};
+const DEFAULT_TAXA_IDS_FIELDS = ['id', 'sci_name', 'synonyms', 'n_desc', 'zoom', 'lat', 'lon', 'rank', 'common_name'];
+const DEFAULT_ADDI_IDS_FIELDS = ['id', 'n_genomes', 'age', 'ascend'];
+
+type RESTSuggester<T> = T[];
 
 type RESTResponse<T> = {
-  response: { docs: T[] };
+  items: T[];
 };
 
 function mergeUniq(array1: string[], array2: string[]): string[] {
@@ -79,79 +78,88 @@ function taxonWikipediaPagesSorter(taxonWikipediaPage1: TaxonWikipediaPage, taxo
 export class RESTTaxonRepository implements TaxonRepository {
   constructor(private axiosInstance: AxiosInstance, private wikidataCaller: WikidataCaller) {}
 
-  public async listAncestors(ncbiIds: number[]): Promise<number[][]> {
-    const toAncestry = (restAncestries: RESTTaxonAdditionalData[]) => (ncbiId: number) =>
-      ncbiId === 0 ? [0] : [ncbiId, ...restAncestries.find(restAncestry => restAncestry.taxid[0] === ncbiId)!.ascend];
+  public async listAncestors(ids: string[]): Promise<string[][]> {
+    const toAncestry = (restAncestries: RESTTaxonAdditionalData[]) => (id: string) =>
+      id === '0'
+        ? ['0']
+        : [id.toString(), ...restAncestries.find(restAncestry => restAncestry.id === id)!.ascend.map((d: number) => d.toString())];
 
-    const url = `/solr/addi/select?q=*:*&fq=taxid:(${ncbiIds.join(' ')})&rows=1000&wt=json`;
+    const url = '/v1/additional/ncbi/ids/';
 
-    const docs = await this.axiosInstance.get<RESTResponse<RESTTaxonAdditionalData>>(url).then(response => response.data.response.docs);
+    const items = await this.axiosInstance
+      .post<RESTResponse<RESTTaxonAdditionalData>>(url, { id: ids, field: ['id', 'ascend'] })
+      .then(response => response.data.items);
 
     // Check if some taxids have not been found
-    const foundTaxids = docs.map(d => d['taxid'][0]);
-    let notFoundTaxids = ncbiIds.filter(d => !foundTaxids.includes(d));
+    const foundTaxids = items.map((d: RESTTaxonAdditionalData) => d.id);
+    let notFoundTaxids = ids.filter(d => !foundTaxids.includes(d));
     // taxid 0 is used for the root element
-    notFoundTaxids = notFoundTaxids.filter(d => d != 0);
+    notFoundTaxids = notFoundTaxids.filter(d => d != '0');
 
     if (notFoundTaxids.length > 0) {
       throw new NotFoundIds('Some taxonomy ids have not been found', notFoundTaxids);
     }
 
-    return ncbiIds.map(toAncestry(docs));
+    return ids.map(toAncestry(items));
   }
 
-  public findByNCBIId(ncbiId: number, lang: TreeLocale): Promise<Taxon> {
-    const url = `/solr/taxo/select?q=taxid:${ncbiId}&wt=json`;
-    return this.axiosInstance.get<RESTResponse<RESTTaxon>>(url).then(response => toTaxon(lang)(response.data.response.docs[0]));
-  }
-
-  public listByNCBIIds(ncbiIds: number[], lang: TreeLocale): Promise<Taxon[]> {
-    const url = `/solr/taxo/select?q=*:*&fq=taxid:(${ncbiIds.join(' ')})&rows=1000&wt=json`;
+  public async findById(id: string, lang: TreeLocale, fields?: string[]): Promise<Taxon> {
+    fields = fields ?? DEFAULT_TAXA_IDS_FIELDS;
+    const url = '/v1/taxa/ncbi/ids/';
     return this.axiosInstance
-      .get<RESTResponse<RESTTaxon>>(url)
-      .then(response => response.data.response.docs.map(toTaxon(lang)))
-      .then(taxa => taxa.sort((taxon1, taxon2) => (ncbiIds.indexOf(taxon1.ncbiId) < ncbiIds.indexOf(taxon2.ncbiId) ? -1 : 1)))
+      .post<RESTResponse<RESTTaxon>>(url, { id: [id], lang: lang, field: fields })
+      .then(response => toTaxon()(response.data.items[0]));
+  }
+
+  public async listByIds(ids: string[], lang: TreeLocale, fields?: string[]): Promise<Taxon[]> {
+    fields = fields ?? DEFAULT_TAXA_IDS_FIELDS;
+    const url = '/v1/taxa/ncbi/ids/';
+    return this.axiosInstance
+      .post<RESTResponse<RESTTaxon>>(url, { id: ids, lang: lang, field: fields })
+      .then(response => response.data.items.map(toTaxon()))
+      .then(taxa => taxa.sort((taxon1, taxon2) => (ids.indexOf(taxon1.id) < ids.indexOf(taxon2.id) ? -1 : 1)))
       .then(taxa => {
-        if (ncbiIds.includes(0)) {
-          taxa.splice(ncbiIds.indexOf(0), 0, { ...ROOT });
+        if (ids.includes('0')) {
+          taxa.splice(ids.indexOf('0'), 0, { ...ROOT });
         }
         return taxa;
       });
   }
 
-  public async findSequencedGenomes(ncbiId: number): Promise<Numeral> {
-    const url = `/solr/addi/select?q=*:*&fq=taxid:(${ncbiId})&rows=1000&wt=json`;
+  public async findSequencedGenomes(id: string): Promise<Numeral> {
+    const url = `/v1/additional/ncbi/ids/?id=${id}&field=n_genomes`;
 
     return this.axiosInstance
       .get<RESTResponse<RESTTaxonAdditionalData>>(url)
-      .then(response => response.data.response.docs)
-      .then(docs => Numeral.of(docs[0].genomes[0]));
+      .then(response => response.data.items)
+      .then(docs => Numeral.of(docs[0].n_genomes));
   }
 
-  public async findTaxonAdditionalData(ncbiId: number): Promise<TaxonAdditionalData> {
-    const url = `/solr/addi/select?q=*:*&fq=taxid:(${ncbiId})&rows=1000&wt=json`;
+  public async findTaxonAdditionalData(id: string, fields?: string[]): Promise<TaxonAdditionalData> {
+    fields = fields ?? DEFAULT_ADDI_IDS_FIELDS;
 
+    const url = '/v1/additional/ncbi/ids/';
     return this.axiosInstance
-      .get<RESTResponse<RESTTaxonAdditionalData>>(url)
-      .then(response => response.data.response.docs)
+      .post<RESTResponse<RESTTaxonAdditionalData>>(url, { id: [id], field: fields })
+      .then(response => response.data.items)
       .then(docs => ({
-        sequencedGenomes: Numeral.of(docs[0].genomes[0]),
-        age: docs[0].age ? Numeral.of(docs[0].age[0]) : undefined,
+        sequencedGenomes: Numeral.of(docs[0].n_genomes),
+        age: docs[0].age ? Numeral.of(docs[0].age) : undefined,
       }));
   }
 
-  public async findTaxonWikidataRecord(ncbiId: number): Promise<TaxonWikidataRecord> {
-    return this.wikidataCaller.get<RESTTaxonWikidataRecord>(queryTaxonWikidataRecord(ncbiId)).then(restTaxonWikidataRecords => {
+  public async findTaxonWikidataRecord(id: string): Promise<TaxonWikidataRecord> {
+    return this.wikidataCaller.get<RESTTaxonWikidataRecord>(queryTaxonWikidataRecord(id)).then(restTaxonWikidataRecords => {
       const records = restTaxonWikidataRecords.map(toTaxonWikidataRecord);
       const reduced =
-        records.length > 0 ? records.reduce(mergeTaxonWikidataRecord) : toTaxonWikidataRecord({ ncbi: { value: ncbiId.toString() } });
+        records.length > 0 ? records.reduce(mergeTaxonWikidataRecord) : toTaxonWikidataRecord({ ncbi: { value: id.toString() } });
       return reduced;
     });
   }
 
-  public async findTaxonWikipediaPages(ncbiId: number): Promise<TaxonWikipediaPage[]> {
+  public async findTaxonWikipediaPages(id: string): Promise<TaxonWikipediaPage[]> {
     return this.wikidataCaller
-      .get<RESTTaxonWikipediaPage>(queryTaxonWikipediaPages(ncbiId))
+      .get<RESTTaxonWikipediaPage>(queryTaxonWikipediaPages(id))
       .then(restTaxonWikipediaPages => restTaxonWikipediaPages.map(toTaxonWikipediaPage))
       .then(taxonWikipediaPages => filterTaxonWikipediaPages(taxonWikipediaPages))
       .then(taxonWikipediaPages => taxonWikipediaPages.sort(taxonWikipediaPagesSorter));
@@ -169,32 +177,34 @@ export class RESTTaxonRepository implements TaxonRepository {
       });
   }
 
-  private async listFullySequencedGenomes(ncbiIds: number[]): Promise<number[]> {
-    const toFullySequencedGenomes = (restTaxonAdditionalData: RESTTaxonAdditionalData[]) => (ncbiId: number) =>
-      ncbiId === 0 ? 0 : restTaxonAdditionalData.find(restTaxonAdditional => restTaxonAdditional.taxid[0] === ncbiId)!.genomes[0];
+  private async listFullySequencedGenomes(ids: string[]): Promise<number[]> {
+    const toFullySequencedGenomes = (restTaxonAdditionalData: RESTTaxonAdditionalData[]) => (id: string) =>
+      id.toString() === '0' ? 0 : restTaxonAdditionalData.find(restTaxonAdditional => restTaxonAdditional.id.toString() === id)!.n_genomes;
 
-    const url = `/solr/addi/select?q=*:*&fq=taxid:(${ncbiIds.join(' ')})&rows=1000&wt=json`;
+    const url = '/v1/additional/ncbi/ids/';
 
     return this.axiosInstance
-      .get<RESTResponse<RESTTaxonAdditionalData>>(url)
-      .then(response => response.data.response.docs)
-      .then(docs => ncbiIds.map(toFullySequencedGenomes(docs)));
+      .post<RESTResponse<RESTTaxonAdditionalData>>(url, { id: ids })
+      .then(response => response.data.items)
+      .then(items => ids.map(toFullySequencedGenomes(items)));
   }
 
   public listForExtent(maxZoom: number, extent: Extent, lang: TreeLocale, loadFullySequencedGenomes = false): Promise<Taxon[]> {
-    const url = `/solr/taxo/select?q=*:*&fq=zoom:[0 TO ${maxZoom}]&fq=lat:[${extent[1]} TO ${extent[3]}]&fq=lon:[${extent[0]} TO ${extent[2]}]&wt=json&rows=1000`;
+    const url = `/v1/taxa/ncbi/extent/?zoom_min=0&zoom_max=${maxZoom}&x_min=${extent[0]}&x_max=${extent[2]}&y_min=${extent[1]}&y_max=${extent[3]}&limit=1000`;
 
     const listTaxa = (): Promise<Taxon[]> =>
       this.axiosInstance
         .get<RESTResponse<RESTTaxon>>(url)
-        .then(response => response.data.response.docs.map(toTaxon(lang)))
+        .then(response => {
+          return response.data.items.map(toTaxon());
+        })
         .catch(() => {
           throw new NotFound(`resource at ${url} not found`);
         });
 
     const listTaxaWithFullySequencedGenomes = (): Promise<Taxon[]> =>
       listTaxa()
-        .then(taxa => Promise.all([Promise.resolve(taxa), this.listFullySequencedGenomes(taxa.map(taxon => taxon.ncbiId))]))
+        .then(taxa => Promise.all([Promise.resolve(taxa), this.listFullySequencedGenomes(taxa.map(taxon => taxon.id))]))
         .then(([taxa, fullySequencedGenomes]) =>
           taxa.map((taxon, index) => ({
             ...taxon,
@@ -205,15 +215,8 @@ export class RESTTaxonRepository implements TaxonRepository {
     return loadFullySequencedGenomes ? listTaxaWithFullySequencedGenomes() : listTaxa();
   }
 
-  private listLocalizedSuggestion(search: string, url: string, suggester: string): Promise<TaxonSuggestion[]> {
-    return this.axiosInstance
-      .get<RESTSuggester<RESTTaxonSuggestion>>(`${url}?suggest.q=${search}&wt=json&rows=1`)
-      .then(response => response.data.suggest[suggester][search].suggestions.map(toTaxonSuggestion));
-  }
-
-  public listSuggestion(search: string, lang: TreeLocale): Promise<TaxonSuggestion[]> {
-    return lang === 'en'
-      ? this.listLocalizedSuggestion(search, '/solr/taxo/suggesthandler', 'mySuggester')
-      : this.listLocalizedSuggestion(search, `/solr/taxo/suggesthandler${lang}`, `mySuggester${capitalize(lang)}`);
+  public async listSuggestion(search: string, lang: TreeLocale): Promise<TaxonSuggestion[]> {
+    const url = `/v1/suggest/ncbi/${lang}/?search=${search}&remove_markup=true`;
+    return this.axiosInstance.get<RESTSuggester<RESTTaxonSuggestion>>(url).then(response => response.data.map(toTaxonSuggestion));
   }
 }

@@ -1,5 +1,5 @@
 export interface TaxonTreeNode {
-  taxonNCBIId: number;
+  taxonid: string;
   taxonName: string;
   depth: number;
   descendants: TaxonTreeNode[];

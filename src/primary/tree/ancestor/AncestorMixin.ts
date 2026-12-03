@@ -20,7 +20,7 @@ const MOBILE_MAX_WIDTH = 650;
 @Component
 export class AncestorMixin extends Vue {
   @Prop({ type: Array, required: true })
-  readonly ancestorRequest!: number[];
+  readonly ancestorRequest!: string[];
 
   @Inject()
   private taxonRepository!: () => TaxonRepository;
@@ -67,26 +67,26 @@ export class AncestorMixin extends Vue {
     ancestorRouteSource!.addFeature(feature);
   }
 
-  private setAncestorRoute(ancestries: number[][], ancestor: number): number[] {
+  private setAncestorRoute(ancestries: string[][], ancestor: string): string[] {
     const routeStart = sliceTo(ancestries[0], ancestor);
     const routeEnd = sliceTo(ancestries[1], ancestor, false);
-    return [...routeStart, ...routeEnd.reverse()] as number[];
+    return [...routeStart, ...routeEnd.reverse()] as string[];
   }
 
-  private findAncestorId(ancestries: number[][]): number {
+  private findAncestorId(ancestries: string[][]): string {
     return findCommon(ancestries[0], ancestries[1])!;
   }
 
-  private findAncestor(ancestorRoute: Taxon[], ancestorId: number): Taxon | undefined {
-    return ancestorRoute.find(taxon => taxon.ncbiId === ancestorId);
+  private findAncestor(ancestorRoute: Taxon[], ancestorId: string): Taxon | undefined {
+    return ancestorRoute.find(taxon => taxon.id === ancestorId);
   }
 
-  private async processAncestorRequest(ncbiId1: number, ncbiId2: number, fit = true): Promise<void> {
+  private async processAncestorRequest(id1: string, id2: string, fit = true): Promise<void> {
     return this.taxonRepository()
-      .listAncestors([ncbiId1, ncbiId2])
+      .listAncestors([id1, id2])
       .then(ancestries => all([this.findAncestorId(ancestries), resolve(ancestries)]))
       .then(([ancestorId, ancestries]) => all([resolve(ancestorId), this.setAncestorRoute(ancestries, ancestorId)]))
-      .then(([ancestorId, route]) => all([resolve(ancestorId), this.taxonRepository().listByNCBIIds(route, this.treeLocale)]))
+      .then(([ancestorId, route]) => all([resolve(ancestorId), this.taxonRepository().listByIds(route, this.treeLocale)]))
       .then(([ancestorId, taxa]) => {
         this.ancestor = this.findAncestor(taxa, ancestorId);
         this.ancestorRoute = taxa;
@@ -99,7 +99,7 @@ export class AncestorMixin extends Vue {
         }
       })
       .catch(error => {
-        this.logger().error(`Fail to list ancestors for taxa ${ncbiId1} and ${ncbiId2}`, error);
+        this.logger().error(`Fail to list ancestors for taxa ${id1} and ${id2}`, error);
         this.appBus().fire('ancestors:error');
       });
   }
@@ -118,7 +118,7 @@ export class AncestorMixin extends Vue {
   }
 
   @Watch('ancestorRequest')
-  ancestorRequestWatcher(newAncestorRequest: number[], oldAncestorRequest: number[]) {
+  ancestorRequestWatcher(newAncestorRequest: string[], oldAncestorRequest: string[]) {
     if (JSON.stringify(newAncestorRequest) !== JSON.stringify(oldAncestorRequest)) {
       this.clearAncestorProcessing();
 

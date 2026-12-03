@@ -2,14 +2,14 @@ import { createRouter, createWebHistory } from 'vue-router';
 
 function extractAncestorDescendants(queryString: string): number[] {
   const valid = /^\d+,\d+$/.test(queryString);
-  return valid ? queryString.split(',').map(ncbiId => parseInt(ncbiId)) : [];
+  return valid ? queryString.split(',').map(id => parseInt(id)) : [];
 }
 
-function extractNCBIIds(queryString?: string): number[] {
+function extractids(queryString?: string): number[] {
   const string = queryString || '';
   const valid = /^(\d+,)*\d+$/.test(string);
   const array = string.includes(',') ? string.split(',') : [queryString];
-  return valid ? array.map(ncbiId => parseInt(ncbiId!)) : [];
+  return valid ? array.map(id => parseInt(id!)) : [];
 }
 
 const router = createRouter({
@@ -32,7 +32,7 @@ const router = createRouter({
       props: route => ({
         ...route.query,
         ancestorRequest: extractAncestorDescendants(route.query.ancestor as string),
-        subtree: extractNCBIIds(route.query.subtree as string),
+        subtree: extractids(route.query.subtree as string),
       }),
     },
   ],

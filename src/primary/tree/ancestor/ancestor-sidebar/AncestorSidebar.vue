@@ -31,7 +31,7 @@
                 >
                   <div
                     class="step-list--item--marker"
-                    :class="{ '-emphasized': taxon.id === ancestorId, '-selected': taxon.ncbiId === selected }"
+                    :class="{ '-emphasized': taxon.id === ancestorId, '-selected': taxon.id === selected }"
                   ></div>
                   <div class="step-list--item--text">
                     <div

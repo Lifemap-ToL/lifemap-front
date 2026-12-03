@@ -6,8 +6,8 @@ export class TaxonTree {
   private forkNodeWithSmallestDepth?: TaxonTreeNode;
   private rootNode?: TaxonTreeNode;
 
-  get allNodeNCBIIds(): number[] {
-    return this.allNodes.map(node => node.taxonNCBIId);
+  get allNodeids(): string[] {
+    return this.allNodes.map(node => node.taxonid);
   }
 
   constructor(taxonBranches: Taxon[][]) {
@@ -15,14 +15,14 @@ export class TaxonTree {
   }
 
   private getTaxonTreeNodes(taxonBranch: Taxon[]): TaxonTreeNode[] {
-    const index = taxonBranch.findIndex(taxon => this.allNodeNCBIIds.includes(taxon.ncbiId));
+    const index = taxonBranch.findIndex(taxon => this.allNodeids.includes(taxon.id));
     const taxaToKeep = index > -1 ? taxonBranch.slice(0, index + 1) : taxonBranch;
     const depthOffset = index > -1 ? taxonBranch.length - 1 - index : 0;
 
     const reverseTaxa = [...taxaToKeep].reverse();
 
     const taxonTreeNodes: TaxonTreeNode[] = reverseTaxa.map((taxon, index) => ({
-      taxonNCBIId: taxon.ncbiId,
+      taxonid: taxon.id,
       taxonName: taxon.name,
       depth: index + depthOffset,
       descendants: [],
@@ -59,7 +59,7 @@ export class TaxonTree {
   }
 
   private branch(nodeToBranch: TaxonTreeNode): void {
-    const commonNode = this.allNodes.find(node => node.taxonNCBIId === nodeToBranch.taxonNCBIId)!;
+    const commonNode = this.allNodes.find(node => node.taxonid === nodeToBranch.taxonid)!;
     commonNode.descendants = [...commonNode.descendants, ...(nodeToBranch.descendants[0] ? [nodeToBranch.descendants[0]] : [])];
     this.updateForkNodeWithSmallestDepth(commonNode);
   }
@@ -70,9 +70,9 @@ export class TaxonTree {
         case 'scientific':
           return node.taxonName;
         case 'taxid':
-          return `${node.taxonNCBIId}`;
+          return `${node.taxonid}`;
         case 'full':
-          return `${node.taxonName}|${node.taxonNCBIId}`;
+          return `${node.taxonName}|${node.taxonid}`;
       }
     };
 

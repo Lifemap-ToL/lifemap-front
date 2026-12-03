@@ -1,6 +1,6 @@
 export type RESTTaxonAdditionalData = {
-  taxid: [number];
+  id: string;
   ascend: number[];
-  genomes: number[];
-  age?: number[];
+  n_genomes: number;
+  age?: number;
 };

@@ -53,16 +53,16 @@ export class SubtreeMixin extends Vue {
   }
 
   private removeBranches(): void {
-    this.subtreeBranches = this.subtreeBranches.filter(branch => this.subtree.includes(branch[0].ncbiId));
+    this.subtreeBranches = this.subtreeBranches.filter(branch => this.subtree.includes(branch[0].id));
   }
 
-  private async getTaxonAncestries(ncbiIds: number[]): Promise<number[][] | []> {
+  private async getTaxonAncestries(ids: number[]): Promise<number[][] | []> {
     return this.taxonRepository()
-      .listAncestors(ncbiIds)
+      .listAncestors(ids)
       .catch(error => {
         if (error instanceof NotFoundIds) {
           this.notFoundTaxonIds = error.notFoundIds;
-          const foundIds = ncbiIds.filter(id => !error.notFoundIds.includes(id));
+          const foundIds = ids.filter(id => !error.notFoundIds.includes(id));
           return foundIds.length > 0 ? this.getTaxonAncestries(foundIds) : [];
         } else {
           throw error;
@@ -70,9 +70,9 @@ export class SubtreeMixin extends Vue {
       });
   }
 
-  private async listTaxonAncestries(ncbiIds: number[]) {
-    return this.getTaxonAncestries(ncbiIds)
-      .then(ancestries => all<Taxon[]>(ancestries.map(ancestry => this.taxonRepository().listByNCBIIds(ancestry, this.treeLocale))))
+  private async listTaxonAncestries(ids: number[]) {
+    return this.getTaxonAncestries(ids)
+      .then(ancestries => all<Taxon[]>(ancestries.map(ancestry => this.taxonRepository().listByIds(ancestry, this.treeLocale))))
       .then(taxonAncestries => (this.subtreeBranches = [...this.subtreeBranches, ...taxonAncestries]))
       .catch(error => {
         console.error(error);
@@ -80,8 +80,8 @@ export class SubtreeMixin extends Vue {
   }
 
   private async addBranches() {
-    const leafs = this.subtreeLeafs.map(leaf => leaf.ncbiId);
-    const newLeafs = this.subtree.filter(ncbiId => !leafs.includes(ncbiId));
+    const leafs = this.subtreeLeafs.map(leaf => leaf.id);
+    const newLeafs = this.subtree.filter(id => !leafs.includes(id));
     return newLeafs.length === 0 ? Promise.resolve() : this.listTaxonAncestries(newLeafs);
   }
 
@@ -92,14 +92,14 @@ export class SubtreeMixin extends Vue {
     this.taxonSubtree = new TaxonTree(this.subtreeBranches);
 
     this.subtreeBranches.forEach(branch => {
-      const foundIndex = branch.findIndex(taxon => coveredTaxa.includes(taxon.ncbiId));
+      const foundIndex = branch.findIndex(taxon => coveredTaxa.includes(taxon.id));
       const index = foundIndex > -1 ? foundIndex : branch.length - 1;
       const newTaxa = branch.slice(0, index + 1);
-      const newNCBIIds = newTaxa.map(taxon => taxon.ncbiId);
+      const newids = newTaxa.map(taxon => taxon.id);
       const lineStringCoordinates = newTaxa.map(taxon => fromLonLat(taxon.coordinates));
       const lineString = new LineString(lineStringCoordinates);
       features.push(new Feature(lineString));
-      coveredTaxa = [...coveredTaxa, ...newNCBIIds];
+      coveredTaxa = [...coveredTaxa, ...newids];
     });
 
     const subtreeLayerSource = this.subtreeLayer().getSource();

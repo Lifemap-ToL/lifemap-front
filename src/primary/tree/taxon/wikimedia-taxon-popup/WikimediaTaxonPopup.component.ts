@@ -49,14 +49,14 @@ export default class WikimediaTaxonPopupComponent extends Vue {
     this.state = ComponentState.PENDING;
 
     this.taxonRepository()
-      .findTaxonWikidataRecord(this.taxon.ncbiId)
+      .findTaxonWikidataRecord(this.taxon.id)
       .then(taxonWikidataRecord => {
         this.taxonWikidataRecordProjection = toTaxonWikidataRecordProjection(taxonWikidataRecord, locale);
         this.activeWikipediaTab();
         this.state = ComponentState.SUCCESS;
       })
       .catch(error => {
-        this.logger().error(`Fail to retrieve wikidata record for taxon ${this.taxon.ncbiId}`, error);
+        this.logger().error(`Fail to retrieve wikidata record for taxon ${this.taxon.id}`, error);
         this.state = ComponentState.ERROR;
       });
   }

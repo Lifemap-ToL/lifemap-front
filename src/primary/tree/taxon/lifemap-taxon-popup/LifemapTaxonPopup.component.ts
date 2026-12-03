@@ -11,8 +11,8 @@ import { type AppLocale, resolveTreeLocale } from '@/primary/common/i18n/locale'
 
 @Component({ components: { TaxonAdditionalDataVue, MessageVue }, emits: ['close'] })
 export default class LifemapTaxonPopupComponent extends Vue {
-  @Prop({ type: Number, required: true })
-  readonly taxonNCBIId!: number;
+  @Prop({ type: String, required: true })
+  readonly taxonid!: string;
 
   @Inject()
   private taxonRepository!: () => TaxonRepository;
@@ -40,7 +40,7 @@ export default class LifemapTaxonPopupComponent extends Vue {
   }
 
   private refresh() {
-    this.taxonRepository().findByNCBIId(this.taxonNCBIId, this.treeLocale).then(this.handleDomain).catch(this.handleError);
+    this.taxonRepository().findById(this.taxonid, this.treeLocale).then(this.handleDomain).catch(this.handleError);
   }
 
   private handleDomain(taxon: Taxon) {
@@ -49,7 +49,7 @@ export default class LifemapTaxonPopupComponent extends Vue {
   }
 
   private handleError(error: Error) {
-    this.logger().error(`Fail to find taxon ${this.taxonNCBIId}`, error);
+    this.logger().error(`Fail to find taxon ${this.taxonid}`, error);
     this.state = ComponentState.ERROR;
   }
 
@@ -60,12 +60,12 @@ export default class LifemapTaxonPopupComponent extends Vue {
   public lineageToRoot() {
     this.$router.push({
       name: this.$router.currentRoute.value.name!,
-      query: { ...this.$router.currentRoute.value.query, ancestor: `${this.taxon.ncbiId},0`, tool: 'ancestor' },
+      query: { ...this.$router.currentRoute.value.query, ancestor: `${this.taxon.id},0`, tool: 'ancestor' },
     });
   }
 
-  @Watch('taxonNCBIId')
-  private taxonNCBIIdWatcher() {
+  @Watch('taxonid')
+  private taxonidWatcher() {
     this.refresh();
   }
 }

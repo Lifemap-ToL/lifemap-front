@@ -12,8 +12,8 @@ export default class AncestorFormComponent extends Vue {
   @Inject()
   globalWindow!: () => Window & typeof globalThis;
 
-  ancestorRouteStartTaxonNCBIId?: number;
-  ancestorRouteEndTaxonNCBIId?: number;
+  ancestorRouteStartTaxonid?: number;
+  ancestorRouteEndTaxonid?: number;
 
   created() {
     this.updateAncestorRouteExtremes();
@@ -23,32 +23,32 @@ export default class AncestorFormComponent extends Vue {
     return this.globalWindow().document.body.clientWidth < MOBILE_MAX_WIDTH;
   }
 
-  selectAncestorRouteStartTaxon(taxonNCBIId: number) {
-    this.ancestorRouteStartTaxonNCBIId = taxonNCBIId;
+  selectAncestorRouteStartTaxon(taxonid: number) {
+    this.ancestorRouteStartTaxonid = taxonid;
     this.notify();
   }
 
-  selectAncestorRouteEndTaxon(taxonNCBIId: number) {
-    this.ancestorRouteEndTaxonNCBIId = taxonNCBIId;
+  selectAncestorRouteEndTaxon(taxonid: number) {
+    this.ancestorRouteEndTaxonid = taxonid;
     this.notify();
   }
 
   private notify() {
-    if (this.ancestorRouteStartTaxonNCBIId !== undefined && this.ancestorRouteEndTaxonNCBIId !== undefined) {
+    if (this.ancestorRouteStartTaxonid !== undefined && this.ancestorRouteEndTaxonid !== undefined) {
       this.$router.push({
         name: this.$router.currentRoute.value.name!,
         query: {
           ...this.$router.currentRoute.value.query,
           ...(this.mobile() ? { tool: undefined } : {}),
-          ancestor: `${this.ancestorRouteStartTaxonNCBIId},${this.ancestorRouteEndTaxonNCBIId}`,
+          ancestor: `${this.ancestorRouteStartTaxonid},${this.ancestorRouteEndTaxonid}`,
         },
       });
     }
   }
 
   private updateAncestorRouteExtremes() {
-    this.ancestorRouteStartTaxonNCBIId = this.value![0] ? this.value![0].ncbiId : undefined;
-    this.ancestorRouteEndTaxonNCBIId = this.value![1] ? this.value![1].ncbiId : undefined;
+    this.ancestorRouteStartTaxonid = this.value![0] ? this.value![0].id : undefined;
+    this.ancestorRouteEndTaxonid = this.value![1] ? this.value![1].id : undefined;
   }
 
   @Watch('value')

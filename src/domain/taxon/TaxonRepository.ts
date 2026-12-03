@@ -9,14 +9,14 @@ import type { WikipediaPageSummary } from '@/domain/taxon/wikimedia/WikipediaPag
 import type { TreeLocale } from '@/domain/tree/TreeLocale';
 
 export interface TaxonRepository {
-  listAncestors(ncbiIds: number[]): Promise<number[][]>;
-  listByNCBIIds(ncbiIds: number[], lang: TreeLocale): Promise<Taxon[]>;
-  findByNCBIId(ncbiId: number, lang: TreeLocale): Promise<Taxon>;
-  findTaxonAdditionalData(ncbiId: number): Promise<TaxonAdditionalData>;
-  findTaxonWikidataRecord(ncbiId: number): Promise<TaxonWikidataRecord>;
-  findTaxonWikipediaPages(ncbiId: number): Promise<TaxonWikipediaPage[]>;
+  listAncestors(ids: string[]): Promise<string[][]>;
+  listByIds(ids: string[], lang: TreeLocale): Promise<Taxon[]>;
+  findById(id: string, lang: TreeLocale): Promise<Taxon>;
+  findTaxonAdditionalData(id: string): Promise<TaxonAdditionalData>;
+  findTaxonWikidataRecord(id: string): Promise<TaxonWikidataRecord>;
+  findTaxonWikipediaPages(id: string): Promise<TaxonWikipediaPage[]>;
   findTaxonWikipediaPageSummary(url: string): Promise<WikipediaPageSummary>;
-  findSequencedGenomes(ncbiId: number): Promise<Numeral>;
+  findSequencedGenomes(id: string): Promise<Numeral>;
   listForExtent(maxZoom: number, extent: Extent, lang: TreeLocale, loadSequencedGenomes?: boolean): Promise<Taxon[]>;
   listSuggestion(search: string, lang: TreeLocale): Promise<TaxonSuggestion[]>;
 }
